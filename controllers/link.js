@@ -2,9 +2,9 @@ const shortLinksModel = require("../models/shortLink");
 const generateShortLink = require("../utils/generateShortLink");
 
 exports.createShortLink = async (req, res) => {
-  const { originUrl } = req.body;
+  const { originLink } = req.body;
 
-  if (!originUrl) {
+  if (!originLink) {
     return res.status(401).json({
       message: "فیلد لینک را پر کنید",
     });
@@ -13,7 +13,7 @@ exports.createShortLink = async (req, res) => {
   const shortLink = generateShortLink();
 
   await shortLinksModel.create({
-    originUrl: originUrl,
+    originLink,
     shortLink,
   });
 

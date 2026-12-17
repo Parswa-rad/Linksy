@@ -3,6 +3,7 @@ const bodyParser = require("body-parser");
 const helmet = require("helmet");
 const cors = require("cors");
 const linkRouter = require("./routes/link");
+const redirectRouter = require("./routes/redirect");
 
 const app = express();
 
@@ -18,5 +19,6 @@ app.use(bodyParser.urlencoded());
 
 // Routes
 app.use("/api/links", linkRouter);
+app.use("/", redirectRouter);
 
 module.exports = app;

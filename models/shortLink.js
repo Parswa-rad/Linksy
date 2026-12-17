@@ -1,7 +1,7 @@
 const { default: mongoose } = require("mongoose");
 
 const schema = mongoose.Schema({
-  originUrl: {
+  originLink: {
     type: String,
     required: true,
   },
