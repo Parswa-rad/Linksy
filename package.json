@@ -1,4 +1,23 @@
 {
+  "name": "linksy",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Parswa-rad/Linksy#readme",
+  "bugs": {
+    "url": "https://github.com/Parswa-rad/Linksy/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Parswa-rad/Linksy.git"
+  },
+  "license": "ISC",
+  "author": "Parsa",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
   "dependencies": {
     "body-parser": "2.4.0",
     "cors": "2.8.6",
@@ -6,5 +25,6 @@
     "express": "5.3.0",
     "helmet": "9.0.0",
     "mongoose": "9.13.6"
-  }
+  },
+  "devDependencies": {}
 }

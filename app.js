@@ -2,6 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const helmet = require("helmet");
 const cors = require("cors");
+const linkRouter = require("./routes/link");
 
 const app = express();
 
@@ -14,5 +15,8 @@ app.use(
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded());
+
+// Routes
+app.use("/api/links", linkRouter);
 
 module.exports = app;
