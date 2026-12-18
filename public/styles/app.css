@@ -1,0 +1,37 @@
+/* Variables */
+:root {
+  --Dana: "Dana";
+  --DanaMedium: "Dana Medium";
+  --DanaDemiBold: "Dana DemiBold";
+  --RokhBold: "Rokh Bold";
+  --background: #050505;
+  --text: #f5f5f5;
+  --primary: #00b9ae;
+  --secondary: #09c0b5;
+}
+
+/* Reset */
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+  /* 10px */
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: inherit;
+}
+
+body {
+  background: var(--background);
+  font-family: var(--Dana);
+  color: var(--text);
+  font-size: 1.6rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Codes */
