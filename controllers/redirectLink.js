@@ -7,7 +7,7 @@ exports.redirectLink = async (req, res) => {
 
   if (!link) {
     return res.status(404).json({
-      message: "هیچ لینک کوتاهی یافت نشد",
+      message: "لینک منقضی شده است",
     });
   }
 
