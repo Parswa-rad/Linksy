@@ -16,18 +16,18 @@
         <span class="header__caption">کوتاه کننده لینک</span>
       </header>
       <div class="form__tabs">
-        <button data-position="right" class="form__tab form__tab--active">
+        <button id="shortenerBtn" class="form__tab">
           <p class="tab__title">کوتاه‌کننده لینک</p>
         </button>
-        <button data-position="left" class="form__tab">
+        <button id="openLinkBtn" class="form__tab form__tab--active">
           <p class="tab__title">بازکردن لینک</p>
         </button>
-        <div class="form__tab--modifier"></div>
+        <div class="form__tab--modifier left-0"></div>
       </div>
-      <div class="form__wrapper form__wrapper--shortener">
+      <div class="form__wrapper form__wrapper--shortener hidden">
         <main class="main">
-          <form>
-            <div>
+          <form class="form">
+            <div class="inputs__wrapper">
               <label for="shortenerInput">لینک</label>
               <div class="input__wrapper">
                 <input
@@ -50,9 +50,9 @@
                   />
                 </svg>
               </div>
-              <div class="input__error invisible">فیلد را پر کنید</div>
+              <div id="shortenerError" class="input__error hidden"></div>
             </div>
-            <div class="link hidden">
+            <div id="shortenerLinkTemplate" class="link link--invisible">
               <div class="link__wrapper">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -67,10 +67,10 @@
                     d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"
                   />
                 </svg>
-                <p class="link__address">http://localhost:4000/d34kdfsd</p>
+                <p id="shortLink" class="link__address"></p>
               </div>
               <div class="link__btns">
-                <button class="link__btn flex-center">
+                <button id="copyShortLinkBtn" class="link__btn flex-center">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -85,39 +85,44 @@
                     />
                   </svg>
                 </button>
-                <button class="link__btn flex-center">
-                  <a href="">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke-width="1.5"
-                      stroke="currentColor"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                      />
-                    </svg>
-                  </a>
-                </button>
+                <a
+                  target="_blank"
+                  class="link__btn flex-center"
+                  id="openShortLink"
+                  href=""
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    />
+                  </svg>
+                </a>
               </div>
             </div>
-            <button class="form__btn">ایجاد لینک کوتاه</button>
+            <button class="form__btn" id="createShortenerLinkBtn">
+              ایجاد لینک کوتاه
+            </button>
           </form>
         </main>
       </div>
-      <div class="form__wrapper form__wrapper--link hidden">
+      <div class="form__wrapper form__wrapper--link">
         <main class="main">
-          <form>
-            <div>
+          <form class="form">
+            <div class="inputs__wrapper">
               <label for="shortenerInput">لینک</label>
               <div class="input__wrapper">
                 <input
                   class="form__input"
                   type="text"
-                  id="shortenerInput"
+                  id="linkInput"
                   placeholder="لینک خود را وارد کنید"
                 />
                 <svg
@@ -134,9 +139,9 @@
                   />
                 </svg>
               </div>
-              <div class="input__error invisible">فیلد را پر کنید</div>
+              <div class="input__error hidden"></div>
             </div>
-            <div class="link hidden">
+            <div class="link link--invisible">
               <div class="link__wrapper">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -188,10 +193,15 @@
                 </button>
               </div>
             </div>
-            <button class="form__btn">ایجاد لینک کوتاه</button>
+            <button class="form__btn">بازکردن لینک</button>
           </form>
         </main>
       </div>
     </div>
+
+    <div class="toast">
+      <p id="toastContent"></p>
+    </div>
+    <script src="/scripts/app.js"></script>
   </body>
 </html>

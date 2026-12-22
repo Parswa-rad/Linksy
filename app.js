@@ -10,12 +10,12 @@ const app = express();
 
 app.use(express.static("public"));
 
-app.use(cors());
-app.use(
-  helmet({
-    contentSecurityPolicy: false,
-  }),
-);
+// app.use(cors());
+// app.use(
+//   helmet({
+//     contentSecurityPolicy: false,
+//   }),
+// );
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded());
