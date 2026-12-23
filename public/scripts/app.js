@@ -9,6 +9,11 @@ const shortenerBtn = $.getElementById("shortenerBtn");
 const openLinkBtn = $.getElementById("openLinkBtn");
 const shortnerContent = $.querySelector(".form__wrapper--shortener");
 const linkContent = $.querySelector(".form__wrapper--link");
+const formTabs = $.querySelectorAll(".form__tab");
+
+formTabs.forEach((tab) => {
+  formTabModifier.style.width = `${tab.offsetWidth}px`;
+});
 
 shortenerBtn.addEventListener("click", () => {
   formTabModifier.className = "form__tab--modifier right-0";
@@ -87,14 +92,11 @@ async function createShortLink(event) {
   }
 }
 
-createShortenerLinkBtn.addEventListener("click", createShortLink);
-
-async function copyShortLink(event) {
+async function copyText(event, text) {
   try {
     event.preventDefault();
-    const shortLink = $.getElementById("shortLink").textContent;
 
-    await window.navigator.clipboard.writeText(shortLink);
+    await window.navigator.clipboard.writeText(text);
     const toast = $.querySelector(".toast");
     const toastContent = $.getElementById("toastContent");
 
@@ -114,4 +116,75 @@ async function copyShortLink(event) {
   }
 }
 
-copyShortLinkBtn.addEventListener("click", copyShortLink);
+createShortenerLinkBtn.addEventListener("click", createShortLink);
+copyShortLinkBtn.addEventListener("click", (event) => {
+  const shortLink = $.getElementById("shortLink").textContent;
+
+  copyText(event, shortLink);
+});
+
+const linkBtn = $.getElementById("linkBtn");
+const linkInput = $.getElementById("linkInput");
+const linkError = $.getElementById("linkErrorBtn");
+const copyLinkBtn = $.getElementById("copyLinkBtn");
+
+async function showOriginLink(event) {
+  event.preventDefault();
+
+  const link = linkInput.value;
+
+  if (!link) {
+    linkError.textContent = "فیلد لینک فیلد را پر کنید";
+    linkError.classList.remove("hidden");
+  } else {
+    const linkTemplate = $.getElementById("linkTemplate");
+    const linkElem = $.getElementById("link");
+    const openLink = $.getElementById("openLink");
+    const baseUrl = "http://localhost:4000";
+    const shortLink = link.split("/")[3];
+
+    const response = await fetch(`${baseUrl}/api/links/link`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        shortLink,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      const toast = $.querySelector(".toast");
+      const toastContent = $.getElementById("toastContent");
+
+      toastContent.textContent = data.message;
+      toast.classList.add("toast--active");
+
+      setTimeout(() => {
+        toast.classList.remove("toast--active");
+      }, 1500);
+
+      return;
+    }
+
+    linkTemplate.classList.remove("link--invisible");
+    linkTemplate.classList.add("link--active");
+
+    const ssl = data.link.originLink.startsWith("https://") ? "" : "https://";
+
+    const fullLink = ssl + data.link.originLink;
+
+    linkElem.textContent = fullLink;
+
+    openLink.href = fullLink;
+  }
+}
+
+linkBtn.addEventListener("click", showOriginLink);
+copyLinkBtn.addEventListener("click", (event) => {
+  const link = $.getElementById("link").textContent;
+
+  copyText(event, link);
+});

@@ -142,7 +142,6 @@ svg {
 
 .form__tab--modifier {
   position: absolute;
-  width: 176px;
   background: #191919;
   height: 100%;
   z-index: 10;
@@ -284,4 +283,25 @@ main > form > div > label {
   opacity: 0;
   visibility: hidden;
   transition: all 300ms ease-in;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 0 12px;
+  }
+
+  .box {
+    width: 340px;
+  }
+
+  .link__address {
+    font-size: 12px;
+  }
+
+  .toast {
+    right: 0;
+    left: 0;
+    margin: 0 auto;
+  }
 }

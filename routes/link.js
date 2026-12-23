@@ -5,4 +5,6 @@ const router = express.Router();
 
 router.route("/").post(controller.createShortLink);
 
+router.route("/link").post(controller.getOriginLink);
+
 module.exports = router;
